@@ -69,6 +69,7 @@ export default function ExperienceForm() {
     handleBlur,
     handleSubmit,
     isInvalid,
+    whatsappError,
   } = useSchoolApplicationForm()
   const previewConfirmation = usePreviewConfirmation()
 
@@ -143,7 +144,8 @@ export default function ExperienceForm() {
           value={values.whatsapp}
           onChange={handleChange('whatsapp')}
           onBlur={handleBlur('whatsapp')}
-          error={isInvalid('whatsapp')}
+          error={isInvalid('whatsapp') || Boolean(whatsappError)}
+          helperText={whatsappError || ''}
           sx={fieldSx}
         />
       </FormField>

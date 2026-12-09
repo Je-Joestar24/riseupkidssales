@@ -8,6 +8,7 @@ import { submitInvitation } from '../../../services/invitationService.js'
 import { trackMetaEvent } from '../../../analytics/metaPixel.js'
 import LeadConfirmationMessage from '../../shared/LeadConfirmationMessage.jsx'
 import { usePreviewConfirmation } from '../../../hooks/usePreviewConfirmation.js'
+import { useWhatsAppCheck } from '../../../hooks/useWhatsAppCheck.js'
 
 export default function InvitationForm() {
     const { t, language } = useTranslation()
@@ -24,15 +25,19 @@ export default function InvitationForm() {
     const [success, setSuccess] = useState(false)
     const [error, setError] = useState(false)
     const previewConfirmation = usePreviewConfirmation()
+    const whatsappCheck = useWhatsAppCheck()
 
     const handleChange = (field) => (e) => {
         const value = field === 'consent' ? e.target.checked : e.target.value
         setValues((prev) => ({ ...prev, [field]: value }))
         setError(false)
+        if (field === 'whatsapp') whatsappCheck.clear()
     }
 
     const handleBlur = (field) => () => {
         setTouched((prev) => ({ ...prev, [field]: true }))
+        // Tell the person right away if the number cannot work (wrong country code, impossible area code, typo).
+        if (field === 'whatsapp' && values.whatsapp.trim()) whatsappCheck.check(values.whatsapp)
     }
 
     const handleSubmit = async (e) => {
@@ -44,16 +49,19 @@ export default function InvitationForm() {
             !values.whatsapp.trim() ||
             !values.age.trim() ||
             !values.consent
+        if (!values.whatsapp.trim()) whatsappCheck.check('')
         if (hasError) return
 
         setLoading(true)
         setSuccess(false)
         setError(false)
         try {
+            const whatsappResult = await whatsappCheck.check(values.whatsapp)
+            if (!whatsappResult.valid) return // the message is shown under the field; `finally` stops the spinner
             await submitInvitation({
                 parentName: values.name.trim(),
                 email: values.email.trim(),
-                whatsapp: values.whatsapp.trim(),
+                whatsapp: whatsappResult.e164,
                 age: values.age.trim(),
                 language,
                 consent: values.consent,
@@ -64,7 +72,13 @@ export default function InvitationForm() {
             // Was previously silent — a submission failure (e.g. reCAPTCHA not configured, the
             // API being unreachable) looked exactly like the button doing nothing at all.
             console.error('[InvitationForm] submission failed:', err)
-            setError(true)
+            const data = err?.response?.data
+            if (data?.code === 'INVALID_WHATSAPP') {
+                // The server checks the number more strictly than the browser: show its reason under the field.
+                whatsappCheck.showReason(data.reason || 'invalid_number')
+            } else {
+                setError(true)
+            }
         } finally {
             setLoading(false)
         }
@@ -209,6 +223,12 @@ export default function InvitationForm() {
                         value={values.whatsapp}
                         onChange={handleChange('whatsapp')}
                         onBlur={handleBlur('whatsapp')}
+                        error={whatsappCheck.hasError}
+                        helperText={whatsappCheck.hasError ? whatsappCheck.message : ''}
+                        inputProps={{
+                            'aria-required': true,
+                            'aria-invalid': whatsappCheck.hasError,
+                        }}
                         variant="outlined"
                         sx={{
                             '& .MuiOutlinedInput-root': {

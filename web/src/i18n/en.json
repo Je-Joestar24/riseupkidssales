@@ -576,6 +576,14 @@
             "error": "Something went wrong. Please try again."
         }
     },
+    "whatsappCheck": {
+        "empty": "Please enter your WhatsApp number.",
+        "missing_country_code": "Please add your country code, for example +1 415 555 2671.",
+        "invalid_country_code": "That country code doesn't exist. Please check the number, starting with the + and the country code.",
+        "too_short": "That number is too short. Please check it, including the country code.",
+        "too_long": "That number is too long. Please check it, including the country code.",
+        "invalid_number": "That doesn't look like a valid WhatsApp number. Please check the country code, area code and digits."
+    },
     "leadConfirmation": {
         "title": "You're part of this adventure! ⭐",
         "message": "Check your email and click the confirmation button to join our list. Without that confirmation, you won't receive our updates.",

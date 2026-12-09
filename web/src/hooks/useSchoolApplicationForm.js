@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from './useTranslation.js'
+import { useWhatsAppCheck } from './useWhatsAppCheck.js'
 import {
   submitSchoolApplicationForm,
   clearSchoolApplicationError,
@@ -30,21 +31,29 @@ export function useSchoolApplicationForm() {
 
   const [values, setValues] = useState(INITIAL_VALUES)
   const [touched, setTouched] = useState({})
+  const whatsappCheck = useWhatsAppCheck()
+  const { check: checkWhatsApp, clear: clearWhatsApp } = whatsappCheck
 
   const handleChange = useCallback(
     (field) => (event) => {
       dispatch(clearSchoolApplicationError())
+      if (field === 'whatsapp') clearWhatsApp()
       setValues((prev) => ({
         ...prev,
         [field]: event.target.value,
       }))
     },
-    [dispatch],
+    [dispatch, clearWhatsApp],
   )
 
-  const handleBlur = useCallback((field) => () => {
-    setTouched((prev) => ({ ...prev, [field]: true }))
-  }, [])
+  const handleBlur = useCallback(
+    (field) => () => {
+      setTouched((prev) => ({ ...prev, [field]: true }))
+      // Tell the person right away if the number cannot work (wrong country code, impossible area code, typo).
+      if (field === 'whatsapp' && values.whatsapp.trim()) checkWhatsApp(values.whatsapp)
+    },
+    [checkWhatsApp, values.whatsapp],
+  )
 
   const validate = useCallback(() => {
     return REQUIRED_FIELDS.every((field) => {
@@ -63,13 +72,17 @@ export function useSchoolApplicationForm() {
 
       dispatch(clearSchoolApplicationError())
 
+      // The number must be a real one (country code, area code, length); it is sent in its standard international form.
+      const whatsappResult = await checkWhatsApp(values.whatsapp)
+      if (!whatsappResult.valid) return
+
       try {
         await dispatch(
           submitSchoolApplicationForm({
             schoolName: values.schoolName.trim(),
             cityCountry: values.cityCountry.trim(),
             role: values.role,
-            whatsapp: values.whatsapp.trim(),
+            whatsapp: whatsappResult.e164,
             email: values.email.trim(),
             studentCount: values.studentCount.trim(),
             ageGroup: values.ageGroup.trim(),
@@ -82,14 +95,15 @@ export function useSchoolApplicationForm() {
         // Error stored in Redux slice
       }
     },
-    [dispatch, language, validate, values],
+    [dispatch, language, validate, values, checkWhatsApp],
   )
 
   const resetForm = useCallback(() => {
     setValues(INITIAL_VALUES)
     setTouched({})
+    clearWhatsApp()
     dispatch(resetSchoolApplicationState())
-  }, [dispatch])
+  }, [dispatch, clearWhatsApp])
 
   const isInvalid = useCallback(
     (field) => touched[field] && !values[field]?.toString().trim(),
@@ -107,6 +121,7 @@ export function useSchoolApplicationForm() {
     handleSubmit,
     resetForm,
     isInvalid,
+    whatsappError: whatsappCheck.hasError ? whatsappCheck.message : '',
   }
 }
 

@@ -576,6 +576,14 @@
             "error": "Algo deu errado. Tente novamente."
         }
     },
+    "whatsappCheck": {
+        "empty": "Por favor, digite seu número de WhatsApp.",
+        "missing_country_code": "Por favor, adicione o código do seu país, por exemplo +55 11 98765-4321.",
+        "invalid_country_code": "Esse código de país não existe. Confira o número, começando pelo + e o código do país.",
+        "too_short": "Esse número é curto demais. Confira, incluindo o código do país.",
+        "too_long": "Esse número é longo demais. Confira, incluindo o código do país.",
+        "invalid_number": "Isso não parece um número de WhatsApp válido. Confira o código do país, o DDD e os dígitos."
+    },
     "leadConfirmation": {
         "title": "Você está nessa aventura! ⭐",
         "message": "Confira seu e-mail e clique no botão de confirmação para entrar na nossa lista. Sem essa confirmação, você não receberá nossas novidades.",
