@@ -43,9 +43,15 @@ export function normalizePricingResponse(data) {
     if (!entry || typeof entry !== 'object') fail(`missing ${region}`)
     if (entry.currency !== CURRENCIES[region]) fail(`wrong currency for ${region}`)
     if (!Array.isArray(entry.plans) || entry.plans.length !== maxChildren - minChildren + 1) fail(`wrong number of plans for ${region}`)
+    if (entry.installments !== undefined && !(isWholeNumber(entry.installments) && entry.installments > 1)) {
+      fail(`bad installment count for ${region}`)
+    }
     entry.plans.forEach((plan, index) => {
       if (!plan || plan.children !== minChildren + index) fail(`plans for ${region} are not in order`)
       if (!isWholeNumber(plan.annualCents) || plan.annualCents < 1) fail(`bad price for ${region} ${plan.children}`)
+      if (entry.installments !== undefined && !(isWholeNumber(plan.installmentCents) && plan.installmentCents > 0)) {
+        fail(`bad installment for ${region} ${plan.children}`)
+      }
     })
   }
   return data
@@ -111,6 +117,17 @@ export function getPlanPricing(pricing, locale, childCount) {
     line2: null,
     amount: plan.annualCents / 100,
     amountCents: plan.annualCents,
+    installment: null,
+  }
+  // The installment figures the backend sends next to the annual price (Brazil: 12x), with their total
+  const count = pricing.regions[localeToPricingRegion(locale)].installments
+  if (count) {
+    out.installment = {
+      count,
+      price: formatPrice(plan.installmentCents, locale),
+      total: formatPrice(plan.installmentCents * count, locale),
+      totalAmount: (plan.installmentCents * count) / 100,
+    }
   }
   // The saving line has always been shown on the Portuguese page only; it is now worked out from the backend prices
   if (locale === 'pt') {

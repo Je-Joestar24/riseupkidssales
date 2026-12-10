@@ -29,6 +29,8 @@ export const loadPricing = createAsyncThunk(
 
 const initialState = {
   childCount: MIN_CHILDREN,
+  // 'installments' while the register step has PagBank 12x chosen; the summary beside the form reads it
+  paymentPlan: 'upfront',
   // addBox: false,   // activity box: switched off (see docs/ACTIVITY_BOX_DISABLED.md in the main repository)
   pricing: { status: 'idle', data: null, error: null },
 }
@@ -48,6 +50,9 @@ const checkoutSlice = createSlice({
     setChildCount(state, action) {
       // Before the prices are loaded the limit is not known yet: the count is checked again as soon as they arrive
       state.childCount = clampCount(action.payload, state.pricing.data?.maxChildren)
+    },
+    setPaymentPlan(state, action) {
+      state.paymentPlan = action.payload === 'installments' ? 'installments' : 'upfront'
     },
     // setAddBox(state, action) {   // activity box: switched off
     //   state.addBox = Boolean(action.payload)
@@ -81,5 +86,5 @@ const checkoutSlice = createSlice({
 })
 
 // (activity box: add `setAddBox` to this list again)
-export const { setChildCount, incrementChildren, decrementChildren } = checkoutSlice.actions
+export const { setChildCount, incrementChildren, decrementChildren, setPaymentPlan } = checkoutSlice.actions
 export default checkoutSlice.reducer

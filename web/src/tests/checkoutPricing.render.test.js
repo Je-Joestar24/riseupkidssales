@@ -72,7 +72,29 @@ describe('plan card', () => {
   it('the Portuguese payment note has no price in it (it used to say "ou R$799 à vista")', () => {
     const html = render(SelectProduct, { language: 'pt', checkout: ready(3) })
     expect(html).toContain('ou opções flexíveis de pagamento disponíveis no checkout')
-    expect(html).not.toContain('à vista')
+    expect(html).not.toMatch(/ou R\$\s?\d+ à vista/)
+  })
+
+  it('Brazil marks the price from the backend as paid up front; English and Spanish show the price alone', () => {
+    expect(render(SelectProduct, { language: 'pt', checkout: ready(3) })).toContain('R$1799 à vista')
+    expect(render(SelectSummary, { language: 'pt', checkout: ready(3) }).match(/R\$1799 à vista/g)).toHaveLength(2)
+    for (const language of ['en', 'es']) {
+      const html = render(SelectProduct, { language, checkout: ready(1) })
+      expect(html).not.toContain('à vista')
+      expect(html).not.toContain('{{price}}')
+    }
+  })
+
+  it.each([
+    ['pt', /box físico|Sem pressão|experiências lúdicas/],
+    ['en', /physical box|No pressure|hands-on experiences/],
+    ['es', /box físico|Sin presión|experiencias lúdicas/],
+  ])('%s: the lines the client removed are gone, and the printables line stays', (language, removed) => {
+    const card = render(SelectProduct, { language, checkout: ready(2) })
+    const summary = render(SelectSummary, { language, checkout: ready(2) })
+    expect(card + summary).not.toMatch(removed)
+    expect(card).toMatch(/Materiais para impressão|Print materials|Materiales para imprimir/)
+    expect(summary).not.toContain('checkout.')
   })
 
   it('while the prices load it says so and shows NO price at all', () => {
@@ -218,5 +240,53 @@ describe('register form (where the payment starts)', () => {
 
   it('sends no box choice to any provider', () => {
     expect(source).not.toMatch(/addBox/)
+  })
+})
+
+/** The same answer as BACKEND_PRICING, plus what the backend sends for Brazil's 12 installments. */
+const MONTHLY_BRL = [7000, 13000, 18000, 22000]
+const WITH_INSTALLMENTS = {
+  ...BACKEND_PRICING,
+  regions: {
+    ...BACKEND_PRICING.regions,
+    br: {
+      ...BACKEND_PRICING.regions.br,
+      installments: 12,
+      plans: BACKEND_PRICING.regions.br.plans.map((plan, i) => ({ ...plan, installmentCents: MONTHLY_BRL[i] })),
+    },
+  },
+}
+const withInstallments = (childCount, extra) => ({ childCount, pricing: { status: 'ready', data: WITH_INSTALLMENTS, error: null }, ...extra })
+
+describe('Brazil: 12 installments', () => {
+  it.each([
+    [1, 'R$70', 'R$840'],
+    [2, 'R$130', 'R$1560'],
+    [3, 'R$180', 'R$2160'],
+    [4, 'R$220', 'R$2640'],
+  ])('%i child(ren): the card and the summary show 12x %s and the total %s', (kids, monthly, total) => {
+    const card = render(SelectProduct, { checkout: withInstallments(kids) })
+    expect(card).toContain(`ou 12x de ${monthly} (total de ${total})`)
+    expect(card).not.toContain(PAYMENT_NOTE.pt)
+    const summary = render(SelectSummary, { checkout: withInstallments(kids) })
+    expect(summary.match(new RegExp(`ou 12x de ${monthly.replace('$', '\\$')}`, 'g'))).toHaveLength(2)
+    expect(summary).toContain(`Total parcelado de ${total}`)
+  })
+
+  it('the register summary shows the installment total only once 12x is chosen', () => {
+    const upfront = render(RegisterSummary, { checkout: withInstallments(1) })
+    expect(upfront).toContain('R$699')
+    expect(upfront).not.toContain('R$840')
+    const chosen = render(RegisterSummary, { checkout: withInstallments(1, { paymentPlan: 'installments' }) })
+    expect(chosen).toContain('12x de R$70')
+    expect(chosen).toContain('R$840')
+    expect(chosen).not.toContain('R$699')
+  })
+
+  it('English and Spanish show no installments', () => {
+    for (const language of ['en', 'es']) {
+      const html = render(SelectSummary, { language, checkout: withInstallments(2) })
+      expect(html).not.toMatch(/12x|12 payments|12 cuotas|R\$/)
+    }
   })
 })

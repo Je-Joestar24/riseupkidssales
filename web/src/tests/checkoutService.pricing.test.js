@@ -113,7 +113,7 @@ describe('what is sent to the backend (no box, no client-side rounding)', () => 
     await createPagseguroCheckout({ token: 't', childCount: 2, taxId: '529.982.247-25', phone: { area: '11', number: '987654321' } })
 
     expect(calls[0].url).toBe('/api/pagseguro/create-checkout')
-    expect(calls[0].body).toEqual({ childCount: 2, taxId: '529.982.247-25', phone: { area: '11', number: '987654321' } })
+    expect(calls[0].body).toEqual({ childCount: 2, paymentPlan: 'upfront', taxId: '529.982.247-25', phone: { area: '11', number: '987654321' } })
     expect(JSON.stringify(calls[0].body)).not.toMatch(/box/i)
   })
 
@@ -157,7 +157,7 @@ describe('checkout state', () => {
 
   it('starts with one child and no prices', () => {
     const store = makeStore()
-    expect(state(store)).toEqual({ childCount: 1, pricing: { status: 'idle', data: null, error: null } })
+    expect(state(store)).toEqual({ childCount: 1, paymentPlan: 'upfront', pricing: { status: 'idle', data: null, error: null } })
   })
 
   describe('loading the prices', () => {

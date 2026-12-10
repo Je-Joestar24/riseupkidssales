@@ -207,6 +207,7 @@ export async function createPagseguroCheckout({
   successUrl,
   cancelUrl,
   termsVersion,
+  paymentPlan = 'upfront',
 }) {
   const base = getApiBaseUrl()
   const res = await fetch(`${base}/pagseguro/create-checkout`, {
@@ -218,6 +219,7 @@ export async function createPagseguroCheckout({
     body: JSON.stringify({
       childCount: Number(childCount),
       // addBox: Boolean(addBox),   // activity box: switched off
+      paymentPlan,
       taxId,
       phone,
       ...(successUrl ? { successUrl } : {}),

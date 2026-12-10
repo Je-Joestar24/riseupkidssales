@@ -164,7 +164,7 @@ describe('the saving, worked out from the backend prices', () => {
 
 describe('what the plan card and summary show', () => {
   it('Brazil, 1 child: R$699, no saving line', () => {
-    expect(getPlanPricing(BACKEND_PRICING, 'pt', 1)).toEqual({ line1: 'R$699', line2: null, amount: 699, amountCents: 69900 })
+    expect(getPlanPricing(BACKEND_PRICING, 'pt', 1)).toEqual({ line1: 'R$699', line2: null, amount: 699, amountCents: 69900, installment: null })
   })
 
   it('Brazil, 2 to 4 children: the price and the saving worked out from the backend', () => {
@@ -175,8 +175,8 @@ describe('what the plan card and summary show', () => {
   })
 
   it('USA and Europe show the price only (the saving line has always been Portuguese-only)', () => {
-    expect(getPlanPricing(BACKEND_PRICING, 'en', 4)).toEqual({ line1: '$310', line2: null, amount: 310, amountCents: 31000 })
-    expect(getPlanPricing(BACKEND_PRICING, 'es', 3)).toEqual({ line1: '€250', line2: null, amount: 250, amountCents: 25000 })
+    expect(getPlanPricing(BACKEND_PRICING, 'en', 4)).toEqual({ line1: '$310', line2: null, amount: 310, amountCents: 31000, installment: null })
+    expect(getPlanPricing(BACKEND_PRICING, 'es', 3)).toEqual({ line1: '€250', line2: null, amount: 250, amountCents: 25000, installment: null })
   })
 
   it('the second line is always empty: the page shows its own payment note, which has no number in it', () => {

@@ -749,10 +749,13 @@
             "specialValue": "⭐ Special Founding Families value",
             "curriculumSubtitle": "Structured English immersion curriculum for early childhood",
             "materialsIncluded": "Print materials included in the program.",
-            "materialsDescription": "Beyond digital content, your child takes part in playful, hands-on experiences through guided complementary activities that follow each step of Rise Up Kids.",
             "childrenCount": "{{count}} Children",
             "orCashPriceFormat": "or {{price}} in cash",
-            "paymentNote": "or flexible payment options available at checkout"
+            "paymentNote": "or flexible payment options available at checkout",
+            "upfrontPrice": "{{price}}",
+            "installmentLine": "or {{count}} payments of {{price}}",
+            "installmentWithTotal": "or {{count}} payments of {{price}} (total {{total}})",
+            "installmentTotal": "Total in installments: {{total}}"
         },
         "pricing": {
             "loading": "Loading prices…",
@@ -824,6 +827,10 @@
             "payLaterNotAvailableInCountry": "Pay in 4 is not available in your country.",
             "paymentPagSeguro": "PagSeguro",
             "paymentPagSeguroDesc": "Pay with PagSeguro",
+            "installmentsLabel": "How would you like to pay?",
+            "installmentOption": "{{count}} card installments of {{price}} (total {{total}})",
+            "installmentSubtitle": "Pay in full or in {{count}} installments of {{price}}",
+            "installmentShort": "{{count}} x {{price}}",
             "termsAgreeBefore": "I agree to the ",
             "termsLinkText": "Terms of Use",
             "termsAgreeMiddle": " and ",
@@ -874,8 +881,6 @@
             "guaranteeTitle": "14-day guarantee",
             "guaranteeP1": "Try the program for 14 days.",
             "guaranteeP2": "If it doesn't work for your family, you can request a refund for the program.",
-            "guaranteeP3": "No risk. No pressure.",
-            "guaranteeFooter": "The physical box is not refundable after shipping.",
             "includedTitle": "What's included:",
             "includedItems": [
                 "12 months of program access",

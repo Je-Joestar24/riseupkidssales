@@ -53,7 +53,7 @@ describe('what the pages are given', () => {
     const hook = useCheckout()
     expect(hook.pricingReady).toBe(false)
     expect(hook.pricingStatus).toBe('idle')
-    expect(hook.planPricing).toEqual({ line1: '', line2: null, amount: 0, discountFormatted: null })
+    expect(hook.planPricing).toEqual({ line1: '', line2: null, amount: 0, discountFormatted: null, installment: null })
     expect(hook.totalPricing).toEqual({ line1: '', line2: null })
     expect(hook.maxChildren).toBe(1)
     expect(hook.minChildren).toBe(1)

@@ -749,10 +749,13 @@
             "specialValue": "⭐ Valor especial Familias Fundadoras",
             "curriculumSubtitle": "Currículo estructurado de inmersión en inglés para la infancia",
             "materialsIncluded": "Materiales para imprimir incluidos en el programa.",
-            "materialsDescription": "Además del contenido digital, tu hijo participa en experiencias lúdicas y prácticas mediante actividades complementarias guiadas que acompañan cada etapa de Rise Up Kids.",
             "childrenCount": "{{count}} Niños/as",
             "orCashPriceFormat": "o {{price}} al contado",
-            "paymentNote": "or pay in installments available at checkout"
+            "paymentNote": "or pay in installments available at checkout",
+            "upfrontPrice": "{{price}}",
+            "installmentLine": "o {{count}} cuotas de {{price}}",
+            "installmentWithTotal": "o {{count}} cuotas de {{price}} (total {{total}})",
+            "installmentTotal": "Total en cuotas: {{total}}"
         },
         "pricing": {
             "loading": "Cargando precios…",
@@ -824,6 +827,10 @@
             "payLaterNotAvailableInCountry": "Pago en 4 no disponible en tu país.",
             "paymentPagSeguro": "PagSeguro",
             "paymentPagSeguroDesc": "Pagar con PagSeguro",
+            "installmentsLabel": "¿Cómo quieres pagar?",
+            "installmentOption": "{{count}} cuotas de {{price}} con tarjeta (total {{total}})",
+            "installmentSubtitle": "Pago único o en {{count}} cuotas de {{price}}",
+            "installmentShort": "{{count}} x {{price}}",
             "termsAgreeBefore": "Acepto los ",
             "termsLinkText": "Términos de Uso",
             "termsAgreeMiddle": " y la ",
@@ -874,8 +881,6 @@
             "guaranteeTitle": "Garantía de 14 días",
             "guaranteeP1": "Prueba el programa durante 14 días.",
             "guaranteeP2": "Si no tiene sentido para tu familia, puedes solicitar el reembolso del programa.",
-            "guaranteeP3": "Sin riesgo. Sin presión.",
-            "guaranteeFooter": "El box físico no es reembolsable después del envío.",
             "includedTitle": "Qué está incluido:",
             "includedItems": [
                 "12 meses de acceso al programa",

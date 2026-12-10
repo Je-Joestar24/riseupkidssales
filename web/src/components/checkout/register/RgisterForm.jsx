@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { useDispatch } from 'react-redux'
 import { Link } from 'react-router-dom'
 import {
   Box,
@@ -22,6 +23,7 @@ import CheckIcon from '@mui/icons-material/Check'
 import { useTranslation } from '../../../hooks/useTranslation.js'
 import { withLanguage } from '../../../utils/salesLanguage.js'
 import { useCheckout } from '../../../hooks/useCheckout.js'
+import { setPaymentPlan } from '../../../store/slices/checkoutSlice.js'
 import {
   registerAndCreateCheckoutSession,
   registerParent,
@@ -164,6 +166,14 @@ function RgisterForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [paymentMethod, setPaymentMethod] = useState('card')
+  const [pagbankPlan, setPagbankPlan] = useState('upfront')
+  // Brazil only: the backend says when the year can be paid in 12 installments, and what that costs
+  const { installment } = planPricing
+  const chosenPlan = paymentMethod === 'pagseguro' && installment ? pagbankPlan : 'upfront'
+  const dispatch = useDispatch()
+  useEffect(() => {
+    dispatch(setPaymentPlan(chosenPlan))
+  }, [chosenPlan, dispatch])
   const [cpf, setCpf] = useState('')
   const [phoneArea, setPhoneArea] = useState('')
   const [phoneNumber, setPhoneNumber] = useState('')
@@ -200,6 +210,7 @@ function RgisterForm() {
           token,
           childCount,
           // addBox,   // activity box: switched off
+          paymentPlan: chosenPlan,
           taxId: cpf,
           phone: { area: phoneArea, number: phoneNumber },
           ...pagseguroRedirectUrls,
@@ -259,7 +270,9 @@ function RgisterForm() {
   const paymentSubtitles = {
     card: t('checkout.registerForm.paymentCardDesc'),
     paypal: t('checkout.registerForm.paymentPayPalDesc'),
-    pagseguro: t('checkout.registerForm.paymentPagSeguroDesc'),
+    pagseguro: installment
+      ? t('checkout.registerForm.installmentSubtitle').replace('{{count}}', installment.count).replace('{{price}}', installment.price)
+      : t('checkout.registerForm.paymentPagSeguroDesc'),
   }
 
   const paypalTier = getPaypalTier(
@@ -502,9 +515,35 @@ function RgisterForm() {
                 sx={{ flex: 1, minWidth: { xs: '100%', sm: 240 } }}
               />
             </Box>
-            <Alert severity="info">
-              {t('checkout.select.installmentAvailable') || 'Parcelamento disponível'} — {t('checkout.select.taxesIncluded') || 'Impostos incluídos.'}
-            </Alert>
+            {installment ? (
+              <FormControl>
+                <FormLabel id="pagbank-plan-label" sx={{ fontSize: '0.875rem', fontWeight: 600 }}>
+                  {t('checkout.registerForm.installmentsLabel')}
+                </FormLabel>
+                <RadioGroup
+                  aria-labelledby="pagbank-plan-label"
+                  value={pagbankPlan}
+                  onChange={(e) => setPagbankPlan(e.target.value)}
+                >
+                  <FormControlLabel
+                    value="installments"
+                    control={<Radio />}
+                    label={t('checkout.registerForm.installmentOption')
+                      .replace('{{count}}', installment.count)
+                      .replace('{{price}}', installment.price)
+                      .replace('{{total}}', installment.total)}
+                  />
+                  <FormControlLabel
+                    value="upfront"
+                    control={<Radio />}
+                    label={t('checkout.select.upfrontPrice').replace('{{price}}', planPricing.line1)}
+                  />
+                </RadioGroup>
+              </FormControl>
+            ) : null}
+            <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>
+              {t('checkout.select.taxesIncluded')}
+            </Typography>
           </Box>
         </Box>
       </Collapse>

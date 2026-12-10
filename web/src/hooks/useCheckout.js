@@ -59,6 +59,7 @@ export function useCheckout() {
       line2: plan?.line2 ?? null,
       amount: plan?.amount ?? 0,
       discountFormatted: plan?.discountFormatted ?? null,
+      installment: plan?.installment ?? null,
     },
     // No box and nothing else is added: the total is the plan price
     totalPricing: {

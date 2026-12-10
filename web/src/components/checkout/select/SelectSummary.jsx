@@ -19,6 +19,11 @@ function SelectSummary() {
   const includedItems = t('checkout.summary.includedItems')
   const items = Array.isArray(includedItems) ? includedItems : []
   const paymentNote = t('checkout.select.paymentNote')
+  const upfront = (price) => t('checkout.select.upfrontPrice').replace('{{price}}', price)
+  const { installment } = planPricing
+  const installmentLine = installment
+    ? t('checkout.select.installmentLine').replace('{{count}}', installment.count).replace('{{price}}', installment.price)
+    : null
 
   return (
     <Box
@@ -55,10 +60,10 @@ function SelectSummary() {
           </Typography>
           <Box sx={{ textAlign: 'right' }}>
             <Typography component="div" sx={{ fontSize: '1.125rem', fontWeight: 600, color: 'secondary.main' }}>
-              {pricingReady ? planPricing.line1 : <PricingStatus />}
+              {pricingReady ? upfront(planPricing.line1) : <PricingStatus />}
             </Typography>
             <Typography component="div" sx={{ fontSize: '0.875rem', color: 'text.secondary', fontWeight: 600 }}>
-              {pricingReady ? (planPricing.line2 ?? paymentNote) : null}
+              {pricingReady ? (installmentLine ?? planPricing.line2 ?? paymentNote) : null}
             </Typography>
           </Box>
         </Box>
@@ -81,11 +86,16 @@ function SelectSummary() {
         </Typography>
         <Box sx={{ textAlign: 'right' }}>
           <Typography component="div" sx={{ fontSize: '1.5rem', fontWeight: 700, color: 'secondary.main' }}>
-            {pricingReady ? totalPricing.line1 : null}
+            {pricingReady ? upfront(totalPricing.line1) : null}
           </Typography>
           <Typography component="div" sx={{ fontSize: '0.875rem', color: 'text.secondary', fontWeight: 600 }}>
-            {pricingReady ? (totalPricing.line2 ?? paymentNote) : null}
+            {pricingReady ? (installmentLine ?? totalPricing.line2 ?? paymentNote) : null}
           </Typography>
+          {installment && (
+            <Typography component="div" sx={{ fontSize: '0.875rem', color: 'text.secondary', fontWeight: 600 }}>
+              {t('checkout.select.installmentTotal').replace('{{total}}', installment.total)}
+            </Typography>
+          )}
         </Box>
       </Box>
 
@@ -121,12 +131,6 @@ function SelectSummary() {
         </Typography>
         <Typography sx={{ fontSize: '0.875rem', color: 'text.secondary', mb: 1, fontWeight: 600 }}>
           {t('checkout.summary.guaranteeP2')}
-        </Typography>
-        <Typography sx={{ fontSize: '0.875rem', color: 'text.secondary', mb: 1, fontWeight: 600 }}>
-          {t('checkout.summary.guaranteeP3')}
-        </Typography>
-        <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary', mt: 1, fontWeight: 600 }}>
-          {t('checkout.summary.guaranteeFooter')}
         </Typography>
       </Box>
 

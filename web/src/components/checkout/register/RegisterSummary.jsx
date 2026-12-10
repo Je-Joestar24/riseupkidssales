@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material'
+import { useSelector } from 'react-redux'
 import LockIcon from '@mui/icons-material/Lock'
 import CheckIcon from '@mui/icons-material/Check'
 import { useTranslation } from '../../../hooks/useTranslation.js'
@@ -25,6 +26,12 @@ function RegisterSummary() {
   const { childCount, planPricing, totalPricing, pricingReady } = useCheckout()
   const includedItems = t('checkout.registerSummary.includedItems')
   const items = Array.isArray(includedItems) ? includedItems : []
+  const paymentPlan = useSelector((state) => state.checkout.paymentPlan)
+  const installment = paymentPlan === 'installments' ? planPricing.installment : null
+  const planLine = installment
+    ? t('checkout.registerForm.installmentShort').replace('{{count}}', installment.count).replace('{{price}}', installment.price)
+    : planPricing.line1
+  const totalLine = installment ? installment.total : totalPricing.line1
 
   return (
     <Box
@@ -69,7 +76,7 @@ function RegisterSummary() {
             {getChildrenEnrolledLabel(childCount, t)}
           </Typography>
           <Typography component="span" sx={{ fontSize: '1.125rem', fontWeight: 600, color: TEAL_LIGHT }}>
-            {pricingReady ? planPricing.line1 : <PricingStatus />}
+            {pricingReady ? planLine : <PricingStatus />}
           </Typography>
         </Box>
       </Box>
@@ -89,7 +96,7 @@ function RegisterSummary() {
           {t('checkout.registerSummary.total')}
         </Typography>
         <Typography component="span" sx={{ fontSize: '1.5rem', fontWeight: 600, color: TEAL_PRIMARY }}>
-          {pricingReady ? totalPricing.line1 : null}
+          {pricingReady ? totalLine : null}
         </Typography>
       </Box>
 

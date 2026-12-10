@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Box } from '@mui/material'
 import CheckoutHeader from '../components/common/CheckoutHeader.jsx'
 import RegisterHeader from '../components/checkout/register/RegisterHead.jsx'
@@ -42,13 +42,16 @@ function useCheckoutParams() {
  */
 function useInitiateCheckoutTracking() {
   const { locale, childCount, planPricing, pricingReady } = useCheckout()
+  const paymentPlan = useSelector((state) => state.checkout.paymentPlan)
+  // What the family will really pay: the installment total when that is chosen
+  const value = paymentPlan === 'installments' && planPricing.installment ? planPricing.installment.totalAmount : planPricing.amount
   const fired = useRef(false)
 
   useEffect(() => {
     // The value reported is the real price from the backend, so wait until it is known
     if (!pricingReady) return
     const payload = {
-      value: planPricing.amount,
+      value,
       currency: currencyForLanguage(locale),
       numItems: childCount,
     }
@@ -58,7 +61,7 @@ function useInitiateCheckoutTracking() {
     } else {
       stashPurchaseIntent(payload)
     }
-  }, [locale, childCount, planPricing.amount, pricingReady])
+  }, [locale, childCount, value, pricingReady])
 }
 
 /**

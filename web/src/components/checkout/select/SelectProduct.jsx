@@ -27,7 +27,14 @@ function SelectProduct() {
   const { childCount, planPricing, pricingReady } = useCheckout()
   const imageSrc = getPlanImage(childCount)
   const title = getPlanTitle(childCount, t)
-  const priceLine2 = planPricing.line2 ?? t('checkout.select.paymentNote')
+  const priceLine1 = t('checkout.select.upfrontPrice').replace('{{price}}', planPricing.line1)
+  const { installment } = planPricing
+  const priceLine2 = installment
+    ? t('checkout.select.installmentWithTotal')
+        .replace('{{count}}', installment.count)
+        .replace('{{price}}', installment.price)
+        .replace('{{total}}', installment.total)
+    : (planPricing.line2 ?? t('checkout.select.paymentNote'))
 
   return (
     <Box
@@ -122,7 +129,7 @@ function SelectProduct() {
                 color: DARK_TEAL,
               }}
             >
-              {pricingReady ? planPricing.line1 : <PricingStatus />}
+              {pricingReady ? priceLine1 : <PricingStatus />}
             </Typography>
           </Box>
           <Box sx={{ mb: 2 }}>
@@ -154,32 +161,9 @@ function SelectProduct() {
             </Typography>
           </Box>
 
-          {/* Materials section */}
-          <Box
-            sx={{
-              mt: 2,
-              pt: 3,
-              borderTop: 1,
-              borderColor: 'divider',
-              textAlign: 'left',
-              px: 1,
-              pb: 1,
-            }}
-          >
-            <Typography
-              sx={{
-                fontSize: '1.25rem',
-                mb: 1,
-                color: 'secondary.main',
-                fontWeight: 700,
-              }}
-            >
-              {t('checkout.select.materialsIncluded')}
-            </Typography>
-            <Typography sx={{ fontSize: '1rem', color: 'text.secondary', fontWeight: 600 }}>
-              {t('checkout.select.materialsDescription')}
-            </Typography>
-          </Box>
+          <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>
+            {t('checkout.select.materialsIncluded')}
+          </Typography>
         </Box>
       </Box>
     </Box>
