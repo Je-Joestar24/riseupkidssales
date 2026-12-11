@@ -36,11 +36,13 @@ describe('server-side prerender', () => {
     expect(appHtml).not.toContain('Digite o e-mail')
   })
 
-  it('the hidden Smoothie page has no site header or home button in its shell', () => {
+  it('the hidden Smoothie page has the header with the languages, and nothing leading home', () => {
     const { appHtml } = render('/experiencia', { language: 'pt' })
 
+    expect(appHtml).toContain('<header')
+    expect(appHtml).toContain('Switch language to ES')
     expect(appHtml).not.toContain('Go to homepage')
-    expect(appHtml).not.toContain('<header')
+    expect(appHtml).not.toContain('href="/"')
   })
 
   it('the lead forms prerender as forms, never as the confirmation message', () => {

@@ -1,8 +1,6 @@
 {
     "nav": {
-        "login": "Login",
-        "resources": "Recursos Gratuitos",
-        "resourcesShort": "Grátis"
+        "login": "Login"
     },
     "seo": {
         "home": {
@@ -334,11 +332,6 @@
                 "title": "Para Escolas",
                 "description": "Soluções educacionais completas para instituições de ensino",
                 "cta": "Explorar para Escolas"
-            },
-            "videos": {
-                "title": "Recursos Gratuitos",
-                "description": "Atividades e vídeos gratuitos em inglês para fazer em casa",
-                "cta": "Ver Recursos"
             }
         }
     },

@@ -5,6 +5,7 @@ import { useParams } from 'react-router-dom'
 import '../components/experience/experience.css'
 import '../components/resources/resources.css'
 import NavHeaders from '../components/common/NavHeaders.jsx'
+import { EXPERIENCE_CREAM } from '../config/constants.js'
 import ExperienceGate from '../components/experience/ExperienceGate.jsx'
 import ResourceContent from '../components/resources/ResourceContent.jsx'
 import BackToResourcesButton from '../components/resources/BackToResourcesButton.jsx'
@@ -67,7 +68,7 @@ export default function FreeResourceDetailPage() {
 
   return (
     <>
-      <NavHeaders />
+      <NavHeaders standalone spaceColor={EXPERIENCE_CREAM} />
       <main className="exp-page rec-item" aria-label={t('resources.mainAria')}>
         {body}
         <BackToResourcesButton />

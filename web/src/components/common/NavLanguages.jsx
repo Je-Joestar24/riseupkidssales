@@ -21,7 +21,8 @@ function NavLanguages() {
         pathname: location.pathname,
         search: buildLanguageSearch(location.search, code),
       },
-      { replace: true },
+      // Keep what the page was opened with (the way back from the Smoothie to the list).
+      { replace: true, state: location.state },
     )
   }
 

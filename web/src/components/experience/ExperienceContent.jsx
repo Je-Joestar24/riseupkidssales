@@ -1,7 +1,6 @@
 import { useTranslation } from '../../hooks/useTranslation.js'
 import { isBunnyEmbedUrl, withPlayerParams } from '../../utils/experienceAccess.js'
 import ExperienceFooter from './ExperienceFooter.jsx'
-import logoUrl from '../../assets/images/experience/logo.png'
 import recipeCardsUrl from '../../assets/images/experience/recipe-cards.jpg'
 
 const PLAY_ICON = (
@@ -26,7 +25,6 @@ export default function ExperienceContent({ videos, recipeUrl, joinUrl }) {
     <>
       <section className="exp-band exp-hero">
         <div className="exp-wrap">
-          <img className="exp-logo" src={logoUrl} alt="Rise Up Kids" />
           <h1>{t('experiencia.content.title')}</h1>
           <p className="exp-sub">
             <span>{t('experiencia.content.sub1')}</span>

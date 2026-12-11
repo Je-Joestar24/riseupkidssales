@@ -218,16 +218,67 @@ describe('the Free Resources page', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Recursos Gratuitos' })).toBeTruthy()
   })
 
-  it('is reached from the header, keeping the language', async () => {
-    visit('/schools?lang=en')
+  it.each(['/', '/parents', '/schools'])('is only reached by its link: nothing on %s points to it', async (path) => {
+    visit(path)
+
+    const hrefs = screen.getAllByRole('link').map((entry) => entry.getAttribute('href') || '')
+    expect(hrefs.filter((href) => href.startsWith('/recursos'))).toEqual([])
+  })
+})
+
+describe('someone who came by the link stays on the free pages', () => {
+  const addresses = ['/recursos', `/recursos/${COLOURS}`, '/experiencia']
+
+  it.each(addresses)('%s has the header with the languages, and nothing leading home', async (address) => {
+    visit(address)
 
     const header = screen.getByRole('banner')
-    const entry = within(header).getByRole('link', { name: /Free Resources/ })
-    expect(entry.getAttribute('href')).toBe('/recursos?lang=en')
+    for (const code of ['PT', 'EN', 'ES']) {
+      expect(within(header).getByRole('button', { name: `Switch language to ${code}` })).toBeTruthy()
+    }
+    expect(within(header).getByRole('img', { name: /Rise Up Kids/ })).toBeTruthy()
+    expect(within(header).queryByRole('link')).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Go to homepage' })).toBeNull()
+  })
 
-    fireEvent.click(entry)
-    await waitFor(() => expect(where.pathname).toBe('/recursos'))
-    expect(screen.getByRole('heading', { level: 1, name: 'Free Resources' })).toBeTruthy()
+  it.each(addresses.slice(1))('%s keeps the room above the page beige when the header shrinks', async (address) => {
+    visit(address)
+
+    const space = screen.getByRole('banner').previousElementSibling
+    expect(getComputedStyle(space).backgroundColor).toBe('rgb(244, 237, 216)')
+  })
+
+  it.each([
+    ['ES', 'es'],
+    ['EN', 'en'],
+  ])('the Smoothie page switches to %s on the same address', async (code, lang) => {
+    visit('/experiencia')
+    await screen.findByRole('textbox')
+    const before = screen.getByRole('heading', { level: 2 }).textContent
+
+    fireEvent.click(screen.getByRole('button', { name: `Switch language to ${code}` }))
+
+    await waitFor(() => expect(where.search).toBe(`?lang=${lang}`))
+    expect(where.pathname).toBe('/experiencia')
+    await waitFor(() => expect(screen.getByRole('heading', { level: 2 }).textContent).not.toBe(before))
+  })
+
+  it('switching language keeps the way back from the Smoothie to the list', async () => {
+    visit('/recursos')
+    fireEvent.click(link(/Quero a atividade grátis/))
+    await screen.findByRole('textbox')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language to ES' }))
+
+    await waitFor(() => expect(where.search).toBe('?lang=es'))
+    expect(link(/Recursos Gratuitos/).getAttribute('href')).toBe('/recursos?lang=es')
+  })
+
+  it('the rest of the site keeps its logo link and home button', async () => {
+    visit('/schools')
+
+    expect(within(screen.getByRole('banner')).getByRole('link', { name: 'Go to homepage' })).toBeTruthy()
+    expect(screen.getAllByRole('link', { name: 'Go to homepage' })).toHaveLength(2)
   })
 })
 

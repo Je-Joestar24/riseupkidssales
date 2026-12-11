@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useTranslation } from '../../hooks/useTranslation.js'
-import logoUrl from '../../assets/images/experience/logo.png'
 
 const ERROR_KEYS = {
   invalidEmail: 'experiencia.gate.invalidEmail',
@@ -26,7 +25,6 @@ export default function ExperienceGate({ error, submitting, onSubmit, signupUrl 
   return (
     <section className="exp-gate" aria-labelledby="exp-gate-title">
       <div className="exp-card">
-        <img className="exp-logo" src={logoUrl} alt="Rise Up Kids" />
         <h2 id="exp-gate-title">{t('experiencia.gate.title')}</h2>
         <p>{t('experiencia.gate.text')}</p>
 

@@ -122,10 +122,11 @@ describe('/experiencia is routed but not linked anywhere', () => {
     expect(source).toMatch(/PATHS_WITHOUT_BACK_BUTTON\.includes\(pathname\)/)
   })
 
-  it('the page does not render the site menus (no NavHeader / footer)', () => {
+  it('the page has the header with no way out through the logo, and no site footer', () => {
     const page = read('src', 'pages', 'ExperienciaPage.jsx')
 
-    expect(page).not.toMatch(/NavHeader|SiteFooter|HomeFooter/)
+    expect(page).toContain('<NavHeaders standalone spaceColor={EXPERIENCE_CREAM} />')
+    expect(page).not.toMatch(/SiteFooter|HomeFooter|FooterMain/)
   })
 })
 

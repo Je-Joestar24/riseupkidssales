@@ -23,12 +23,12 @@ function HomeIcon() {
   )
 }
 
-// The home route itself, and the standalone free-experience pages.
-const PATHS_WITHOUT_BACK_BUTTON = ['/', '/experiencia', '/free', '/gratis']
+// The home route itself, and the free pages people reach by a shared link: they should stay on them.
+const PATHS_WITHOUT_BACK_BUTTON = ['/', '/recursos', '/experiencia', '/free', '/gratis']
 
 /**
- * Fixed lower-right icon link to marketing home (`/`). Hidden on the home route and on the
- * standalone /experiencia, /free and /gratis pages.
+ * Fixed lower-right icon link to marketing home (`/`). Hidden on the home route, on Free Resources
+ * and on the standalone /experiencia, /free and /gratis pages.
  */
 export default function HomePageBackButton() {
   const { pathname } = useLocation()

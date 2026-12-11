@@ -193,6 +193,7 @@
 
 .rec-message {
   min-height: 50vh;
+  background: var(--cream);
   justify-content: center;
 }
 
@@ -247,12 +248,3 @@
   font-size: 1rem;
 }
 
-/* The site header already shows the logo, and the form should be visible without scrolling. */
-.rec-item .exp-gate {
-  min-height: 60vh;
-  align-items: flex-start;
-}
-
-.rec-item .exp-gate .exp-logo {
-  display: none;
-}

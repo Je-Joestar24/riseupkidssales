@@ -15,7 +15,7 @@
   --display: 'Quicksand', ui-rounded, 'Segoe UI', system-ui, sans-serif;
   --body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
 
-  min-height: 100vh;
+  min-height: calc(100vh - 250px); /* what is left under the site header */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--body);
@@ -77,11 +77,6 @@
   gap: 20px;
   align-items: center;
   text-align: center;
-}
-
-.exp-logo {
-  width: 130px;
-  height: auto;
 }
 
 .exp-sub {
@@ -296,12 +291,12 @@
   fill: currentColor;
 }
 
-/* The email gate */
+/* The email gate. It sits under the site header, so the form stays in view without scrolling. */
 .exp-gate {
-  min-height: 100vh;
+  min-height: calc(100vh - 250px);
   background: var(--cream);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 24px 16px;
 }
@@ -388,10 +383,6 @@
 
   .exp-gifts {
     max-width: 560px;
-  }
-
-  .exp-logo {
-    width: 150px;
   }
 
   .exp-card {

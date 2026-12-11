@@ -16,7 +16,7 @@ export default function FreeResourcesPage() {
   return (
     <>
       <PageSeo seoKey="resources" />
-      <NavHeaders />
+      <NavHeaders standalone />
       <Box component="main" className="rec-page" aria-label={t('resources.mainAria')}>
         <div className="rec-wrap">
           <h1>{t('resources.title')}</h1>

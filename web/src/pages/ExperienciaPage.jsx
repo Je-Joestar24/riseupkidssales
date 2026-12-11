@@ -3,6 +3,8 @@ import '@fontsource/nunito/400.css'
 import '@fontsource/nunito/600.css'
 import '@fontsource/nunito/700.css'
 import '../components/experience/experience.css'
+import NavHeaders from '../components/common/NavHeaders.jsx'
+import { EXPERIENCE_CREAM } from '../config/constants.js'
 import BackToResourcesButton from '../components/resources/BackToResourcesButton.jsx'
 import ExperienceGate from '../components/experience/ExperienceGate.jsx'
 import ExperienceContent from '../components/experience/ExperienceContent.jsx'
@@ -12,7 +14,6 @@ import { useNoIndex } from '../hooks/useNoIndex.js'
 import { useHtmlLang } from '../hooks/useHtmlLang.js'
 import { useExperienceAccess } from '../hooks/useExperienceAccess.js'
 import { pickJoinUrl, pickSignupUrl } from '../utils/experienceAccess.js'
-import logoUrl from '../assets/images/experience/logo.png'
 import {
   EXPERIENCE_JOIN_URL,
   EXPERIENCE_RECIPE_URL,
@@ -41,10 +42,9 @@ export default function ExperienciaPage() {
 
   let body
   if (access.status === 'checking') {
-    // Also what the server prerenders: just the logo on the cream background — nothing gated.
+    // Also what the server prerenders under the header: an empty cream band — nothing gated.
     body = (
       <section className="exp-gate" role="status">
-        <img className="exp-logo" src={logoUrl} alt="Rise Up Kids" />
         <span className="exp-sr">{t('experiencia.loading')}</span>
       </section>
     )
@@ -72,9 +72,12 @@ export default function ExperienciaPage() {
   }
 
   return (
-    <div className="exp-page">
-      {body}
-      {fromResources && <BackToResourcesButton />}
-    </div>
+    <>
+      <NavHeaders standalone spaceColor={EXPERIENCE_CREAM} />
+      <div className="exp-page">
+        {body}
+        {fromResources && <BackToResourcesButton />}
+      </div>
+    </>
   )
 }

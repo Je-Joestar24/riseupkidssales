@@ -1,8 +1,6 @@
 {
     "nav": {
-        "login": "Login",
-        "resources": "Free Resources",
-        "resourcesShort": "Free"
+        "login": "Login"
     },
     "seo": {
         "home": {
@@ -334,11 +332,6 @@
                 "title": "For Schools",
                 "description": "Complete educational solutions for educational institutions",
                 "cta": "Explore for Schools"
-            },
-            "videos": {
-                "title": "Free Resources",
-                "description": "Free English activities and videos to do at home",
-                "cta": "See Resources"
             }
         }
     },
