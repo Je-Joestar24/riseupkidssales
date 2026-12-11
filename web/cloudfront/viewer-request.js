@@ -26,6 +26,12 @@ function handler(event) {
     return request;
   }
 
+  // --- Free resources: /recursos/<id> is not known at build time, one built page serves them all ---
+  if (/^\/recursos\/[^/.]+\/?$/.test(uri)) {
+    request.uri = '/recursos/atividade/index.html';
+    return request;
+  }
+
   // --- SPA + SSG prerendered routes (parents/index.html, etc.) ---
   if (uri.endsWith('/')) {
     request.uri += 'index.html';

@@ -3,7 +3,7 @@ export const SEO_ROUTE_MAP = {
   '/': 'home',
   '/parents': 'parents',
   '/schools': 'schools',
-  '/videos': 'videos',
+  '/recursos': 'resources',
 }
 
 export const MARKETING_SEO_PATHS = Object.keys(SEO_ROUTE_MAP)

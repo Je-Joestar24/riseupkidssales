@@ -10,6 +10,7 @@ export const NOINDEX_CONTENT = 'noindex, nofollow, noarchive'
 
 export const HIDDEN_PAGE_TITLES = {
   '/experiencia': 'Experiência Rise Up Kids',
+  '/recursos/atividade': 'Rise Up Kids',
 }
 
 export function isHiddenPagePath(pathname) {

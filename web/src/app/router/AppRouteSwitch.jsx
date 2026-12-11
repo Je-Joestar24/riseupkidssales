@@ -1,12 +1,13 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, useRoutes } from 'react-router-dom'
+import { Navigate, useLocation, useRoutes } from 'react-router-dom'
 import HomePageBackButton from '../../components/common/HomePageBackButton.jsx'
 import PrelaunchCheckoutRedirect from '../../components/common/PrelaunchCheckoutRedirect.jsx'
 import LanguageQuerySync from './LanguageQuerySync.jsx'
 import HomePage from '../../pages/HomePage.jsx'
 import ParentPage from '../../pages/ParentPage.jsx'
 import SchoolsPage from '../../pages/SchoolsPage.jsx'
-import VideoLibraryPage from '../../pages/VideoLibrary.jsx'
+import FreeResourcesPage from '../../pages/FreeResourcesPage.jsx'
+import FreeResourceDetailPage from '../../pages/FreeResourceDetailPage.jsx'
 import PrivacySettingsPage from '../../pages/PrivacySettingsPage.jsx'
 import LegalPrivacyPage from '../../pages/LegalPrivacyPage.jsx'
 import LegalTermsPage from '../../pages/LegalTermsPage.jsx'
@@ -47,6 +48,12 @@ function CheckoutSuccessLazy() {
   )
 }
 
+/** The video library became the Free Resources page: old links keep working, in the same language. */
+function VideosRedirect() {
+  const { search } = useLocation()
+  return <Navigate to={{ pathname: '/recursos', search }} replace />
+}
+
 /**
  * Shared between client (`useRoutes`) and SSR (`useRoutes` inside `StaticRouter`).
  * /privacy and /terms are prerendered React routes (see PRERENDER_PATHS).
@@ -55,7 +62,9 @@ export const appRouteObjects = [
   { path: '/', element: <HomePage /> },
   { path: '/parents', element: <ParentPage /> },
   { path: '/schools', element: <SchoolsPage /> },
-  { path: '/videos', element: <VideoLibraryPage /> },
+  { path: '/recursos', element: <FreeResourcesPage /> },
+  { path: '/recursos/:uuid', element: <FreeResourceDetailPage /> },
+  { path: '/videos', element: <VideosRedirect /> },
   { path: '/privacy', element: <LegalPrivacyPage /> },
   { path: '/terms', element: <LegalTermsPage /> },
   { path: '/privacy-settings', element: <PrivacySettingsPage /> },

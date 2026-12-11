@@ -8,6 +8,7 @@ import { useScrolledHeader } from '../../hooks/useScrolledHeader.js'
 import NavLogo from './NavLogo.jsx'
 import NavLanguages from './NavLanguages.jsx'
 import NavAction from './NavAction.jsx'
+import NavResourcesLink from './NavResourcesLink.jsx'
 
 const morph = `${NAV_HEADER_TRANSITION_MS}ms ease`
 
@@ -62,11 +63,12 @@ function NavHeaders() {
               zIndex: 1,
               display: 'flex',
               alignItems: 'center',
-              gap: 3,
+              gap: { xs: 1, sm: 3 },
               transform: scrolled ? 'translateY(-50%)' : 'none',
               transition: `top ${morph}, transform ${morph}`,
             }}
           >
+            <NavResourcesLink />
             <NavLanguages />
             <NavAction compact={scrolled} />
           </Box>

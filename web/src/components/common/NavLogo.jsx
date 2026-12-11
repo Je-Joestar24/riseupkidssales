@@ -32,6 +32,8 @@ function NavLogo({ compact = false }) {
           alt="Rise Up Kids™"
           sx={{
             height: compact ? 42 : 130,
+            // The narrowest phones: keep the small logo clear of the header links.
+            ...(compact && { '@media (max-width: 359.95px)': { height: 32 } }),
             display: 'block',
             transition: `height ${NAV_HEADER_TRANSITION_MS}ms ease`,
           }}

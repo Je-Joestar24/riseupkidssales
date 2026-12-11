@@ -65,9 +65,10 @@ if (!serverEntry) {
 
 const { render } = await import(pathToFileURL(serverEntry).href)
 
-function injectIntoTemplate(baseHtml, { appHtml, emotionStyleTags, preloadedState }) {
+function injectIntoTemplate(baseHtml, { appHtml, emotionStyleTags, preloadedState }, pathname) {
   const stateJson = JSON.stringify(preloadedState).replace(/</g, '\\u003c')
-  const stateScript = `<script>window.__RUK_PRELOADED_STATE__=${stateJson};<\/script>`
+  // Which page this HTML is for, so the browser does not reuse it for another address (see utils/hydration.js)
+  const stateScript = `<script>window.__RUK_PRELOADED_STATE__=${stateJson};window.__RUK_BUILT_PATH__=${JSON.stringify(pathname)};<\/script>`
   let html = baseHtml
   html = html.replace('</head>', `${emotionStyleTags}\n${stateScript}\n</head>`)
   html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
@@ -88,7 +89,7 @@ for (const pathname of PRERENDER_PATHS) {
   const { appHtml, emotionStyleTags, preloadedState } = render(pathname, {
     language: PRERENDER_LANGUAGE,
   })
-  let html = injectIntoTemplate(template, { appHtml, emotionStyleTags, preloadedState })
+  let html = injectIntoTemplate(template, { appHtml, emotionStyleTags, preloadedState }, pathname)
 
   const seoKey = getSeoKeyForPath(pathname)
   if (seoKey) {

@@ -1,6 +1,7 @@
 import { Box, ButtonBase, Typography } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
 import { useTranslation } from '../../../hooks/useTranslation.js'
+import { withLanguage } from '../../../utils/salesLanguage.js'
 import { themeColors } from '../../../config/themeColors.js'
 import { LucideUsersIcon, LucideSchoolIcon, LucidePlayIcon } from './LinksLucideIcons.jsx'
 
@@ -133,7 +134,7 @@ function LinkCard({
 }
 
 export default function LinksCards() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -178,7 +179,7 @@ export default function LinksCards() {
       </Box>
       <Box sx={{ maxWidth: 768, mx: 'auto', width: '100%' }}>
         <LinkCard
-          to="/videos"
+          to={withLanguage('/recursos', language)}
           borderColor="warning.main"
           iconWellBg="#fef6e6"
           iconWellHoverBg="warning.main"

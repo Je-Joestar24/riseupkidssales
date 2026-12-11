@@ -1,7 +1,9 @@
+import { useLocation } from 'react-router-dom'
 import '@fontsource/nunito/400.css'
 import '@fontsource/nunito/600.css'
 import '@fontsource/nunito/700.css'
 import '../components/experience/experience.css'
+import BackToResourcesButton from '../components/resources/BackToResourcesButton.jsx'
 import ExperienceGate from '../components/experience/ExperienceGate.jsx'
 import ExperienceContent from '../components/experience/ExperienceContent.jsx'
 import { useTranslation } from '../hooks/useTranslation.js'
@@ -28,6 +30,8 @@ export default function ExperienciaPage() {
   useDocumentTitle(t('experiencia.pageTitle'))
   useHtmlLang(language)
   useNoIndex()
+  // Only for someone who came from the Free Resources page; a shared link stays the standalone page.
+  const fromResources = Boolean(useLocation().state?.fromResources)
 
   const access = useExperienceAccess(language)
   const signupUrl = pickSignupUrl(language, {
@@ -67,5 +71,10 @@ export default function ExperienciaPage() {
     )
   }
 
-  return <div className="exp-page">{body}</div>
+  return (
+    <div className="exp-page">
+      {body}
+      {fromResources && <BackToResourcesButton />}
+    </div>
+  )
 }

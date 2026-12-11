@@ -6,7 +6,9 @@ export const PRERENDER_PATHS = [
   '/',
   '/parents',
   '/schools',
-  '/videos',
+  '/recursos',
+  // The one page the host serves for every /recursos/<id>: a neutral loading shell (noindex).
+  '/recursos/atividade',
   '/privacy',
   '/terms',
   '/privacy-settings',

@@ -1,6 +1,8 @@
 {
     "nav": {
-        "login": "Login"
+        "login": "Login",
+        "resources": "Free Resources",
+        "resourcesShort": "Free"
     },
     "seo": {
         "home": {
@@ -20,6 +22,10 @@
             "title": "Rise Up Kids for Schools | Immersive English Program for Institutions",
             "description": "Immersive English program for schools and institutions. Help students ages 5–13 learn English naturally with real teachers, structured lessons, and institutional support. Request a free demo today.",
             "keywords": "immersive english program for schools, english program for schools, immersive english for children, school english curriculum"
+        },
+        "resources": {
+            "title": "Free Resources | Rise Up Kids",
+            "description": "Free English activities and videos to do at home with children."
         }
     },
     "parent": {
@@ -330,9 +336,9 @@
                 "cta": "Explore for Schools"
             },
             "videos": {
-                "title": "Video Library",
-                "description": "Free educational English content for all children",
-                "cta": "Watch Videos"
+                "title": "Free Resources",
+                "description": "Free English activities and videos to do at home",
+                "cta": "See Resources"
             }
         }
     },
@@ -1005,5 +1011,28 @@
         "privacyLink": "Read our Privacy Policy",
         "accept": "Accept",
         "decline": "Decline"
+    },
+    "resources": {
+        "mainAria": "Rise Up Kids free resources",
+        "title": "Free Resources",
+        "activitiesTitle": "Activities to do at home",
+        "videosTitle": "Video Library",
+        "featured": {
+            "title": "Strawberry Banana Smoothie",
+            "text": "Make a strawberry banana smoothie and follow the recipe in English. The activity includes videos and cards to print.",
+            "button": "I want the free activity",
+            "hint": "Open the activity with the parent's email.",
+            "imageAlt": "Strawberry Banana Smoothie activity cover"
+        },
+        "soon": "Video coming soon",
+        "loading": "Loading…",
+        "listError": "We could not load the videos right now.",
+        "retry": "Try again",
+        "videoCountOne": "1 video",
+        "videoCountMany": "{{count}} videos",
+        "itemPageTitle": "Free Resources | Rise Up Kids",
+        "notFound": "This activity is no longer available.",
+        "itemError": "We could not load the activity right now.",
+        "print": "Print"
     }
 }

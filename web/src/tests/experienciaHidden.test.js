@@ -91,17 +91,28 @@ describe('/experiencia is routed but not linked anywhere', () => {
     expect(catchAll).toBeGreaterThan(page)
   })
 
+  // The one way in from the site is the Smoothie card on the Free Resources page (FEATURED_PATH).
   it('no menu, header, footer, or other page links to it', () => {
     const offenders = listFiles(srcRoot)
       .filter((file) => /\.(jsx?|json)$/.test(file))
       .filter((file) => !/[\\/]tests[\\/]/.test(file))
       .filter((file) => !/[\\/]components[\\/]experience[\\/]/.test(file))
-      .filter((file) => !/ExperienciaPage\.jsx$|AppRouteSwitch\.jsx$|prerender-paths\.js$|hiddenPageHead\.js$|HomePageBackButton\.jsx$/.test(file))
+      .filter((file) => !/ExperienciaPage\.jsx$|AppRouteSwitch\.jsx$|prerender-paths\.js$|hiddenPageHead\.js$|HomePageBackButton\.jsx$|utils[\\/]freeResourceAccess\.js$/.test(file))
       // The path used as a link/target (inside quotes) — plain mentions in comments don't count.
       .filter((file) => /['"`]\/experiencia/.test(readFileSync(file, 'utf8')))
       .map((file) => relative(webRoot, file))
 
     expect(offenders).toEqual([])
+  })
+
+  it('only the Smoothie card uses the Free Resources link to it', () => {
+    const users = listFiles(srcRoot)
+      .filter((file) => /\.jsx?$/.test(file))
+      .filter((file) => !/[\\/]tests[\\/]|freeResourceAccess\.js$/.test(file))
+      .filter((file) => /FEATURED_PATH/.test(readFileSync(file, 'utf8')))
+      .map((file) => relative(webRoot, file).replace(/\\/g, '/'))
+
+    expect(users).toEqual(['src/components/resources/FeaturedActivity.jsx'])
   })
 
   it('the floating "go home" button is switched off on this page, so it is a standalone page', () => {

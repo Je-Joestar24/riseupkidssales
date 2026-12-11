@@ -9,6 +9,7 @@ import '../assets/css/index.css'
 import AppProviders from '../app/AppProviders.jsx'
 import { createAppStore } from '../store/index.js'
 import { createEmotionCache } from '../ssg/emotionCache.js'
+import { canHydrate } from '../utils/hydration.js'
 
 const container = document.getElementById('root')
 if (!container) {
@@ -29,8 +30,9 @@ const tree = (
   </StrictMode>
 )
 
-if (container.firstChild) {
+if (container.firstChild && canHydrate(window.__RUK_BUILT_PATH__, window.location.pathname)) {
   hydrateRoot(container, tree)
 } else {
+  container.innerHTML = ''
   createRoot(container).render(tree)
 }

@@ -201,7 +201,8 @@ describe('share-link pages: the page and the embedded form', () => {
       .filter((file) => /\.(jsx?|json)$/.test(file))
       .filter((file) => !/[\\/]tests[\\/]/.test(file))
       .filter((file) => !/sharePages\.js$|AppRouteSwitch\.jsx$|prerender-paths\.js$|HomePageBackButton\.jsx$|constants[\\/]env\.js$/.test(file))
-      .filter((file) => /['"`]\/(free|gratis)\b/.test(readFileSync(file, 'utf8')))
+      // Not "/free-resources", which is the server address of another page.
+      .filter((file) => /['"`]\/(free|gratis)(?![\w-])/.test(readFileSync(file, 'utf8')))
       .map((file) => relative(webRoot, file))
 
     expect(offenders).toEqual([])

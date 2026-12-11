@@ -13,11 +13,11 @@ export default function FooterMain() {
     const { pathname } = useLocation()
     const isHome = pathname === '/'
     const isSchools = pathname === '/schools'
-    const isVideos = pathname === '/videos'
+    const isResources = pathname === '/recursos'
 
     const footerBg = isHome
         ? HOME_FOOTER_BG
-        : isSchools || isVideos
+        : isSchools || isResources
           ? SCHOOLS_FOOTER_BG
           : 'background.paper'
 

@@ -1,5 +1,6 @@
-import IconButton from '@mui/material/IconButton'
-import { Link as RouterLink, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import FloatingNavButton from './FloatingNavButton.jsx'
+import { isResourceItemPath } from '../../utils/freeResourceAccess.js'
 
 function HomeIcon() {
   return (
@@ -32,38 +33,14 @@ const PATHS_WITHOUT_BACK_BUTTON = ['/', '/experiencia', '/free', '/gratis']
 export default function HomePageBackButton() {
   const { pathname } = useLocation()
 
-  if (PATHS_WITHOUT_BACK_BUTTON.includes(pathname)) {
+  // A free experience has its own way back, to the list.
+  if (PATHS_WITHOUT_BACK_BUTTON.includes(pathname) || isResourceItemPath(pathname)) {
     return null
   }
 
   return (
-    <IconButton
-      component={RouterLink}
-      to="/"
-      aria-label="Go to homepage"
-      sx={{
-        position: 'fixed',
-        bottom: (theme) => theme.spacing(3),
-        right: (theme) => theme.spacing(3),
-        zIndex: (theme) => theme.zIndex.snackbar,
-        bgcolor: 'secondary.main',
-        color: 'common.white',
-        p: 2,
-        boxShadow: 8,
-        borderRadius: '50%',
-        transition: (theme) =>
-          theme.transitions.create(['background-color', 'box-shadow', 'transform'], {
-            duration: theme.transitions.duration.short,
-          }),
-        '&:hover': {
-          bgcolor: '#4db8b8',
-          color: 'common.white',
-          boxShadow: 10,
-          transform: 'scale(1.1)',
-        },
-      }}
-    >
+    <FloatingNavButton to="/" label="Go to homepage">
       <HomeIcon />
-    </IconButton>
+    </FloatingNavButton>
   )
 }

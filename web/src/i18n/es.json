@@ -1,6 +1,8 @@
 {
     "nav": {
-        "login": "Iniciar sesión"
+        "login": "Iniciar sesión",
+        "resources": "Recursos Gratuitos",
+        "resourcesShort": "Gratis"
     },
     "seo": {
         "home": {
@@ -20,6 +22,10 @@
             "title": "Rise Up Kids para Escuelas | Programa de Inglés Inmersivo Institucional",
             "description": "Programa de inglés inmersivo para escuelas e instituciones. Niños de 5 a 13 años con profesores reales, clases estructuradas y apoyo institucional. Solicita una demostración gratuita.",
             "keywords": "programa de inglés para escuelas, inglés inmersivo para niños, inglés para colegios, programa institucional de inglés"
+        },
+        "resources": {
+            "title": "Recursos Gratuitos | Rise Up Kids",
+            "description": "Actividades y videos gratuitos en inglés para hacer en casa con los niños."
         }
     },
     "parent": {
@@ -330,9 +336,9 @@
                 "cta": "Explorar para Escuelas"
             },
             "videos": {
-                "title": "Biblioteca de Videos",
-                "description": "Contenido educativo gratuito en inglés para todos los niños",
-                "cta": "Ver Videos"
+                "title": "Recursos Gratuitos",
+                "description": "Actividades y videos gratuitos en inglés para hacer en casa",
+                "cta": "Ver Recursos"
             }
         }
     },
@@ -1005,5 +1011,28 @@
         "privacyLink": "Lee nuestra Política de Privacidad",
         "accept": "Aceptar",
         "decline": "Rechazar"
+    },
+    "resources": {
+        "mainAria": "Recursos gratuitos Rise Up Kids",
+        "title": "Recursos Gratuitos",
+        "activitiesTitle": "Actividades para hacer en casa",
+        "videosTitle": "Biblioteca de Videos",
+        "featured": {
+            "title": "Strawberry Banana Smoothie",
+            "text": "Preparen un smoothie de fresa y plátano siguiendo la receta en inglés. La actividad incluye videos y tarjetas para imprimir.",
+            "button": "Quiero la actividad gratis",
+            "hint": "Accede a la actividad con el correo del responsable.",
+            "imageAlt": "Portada de la actividad Strawberry Banana Smoothie"
+        },
+        "soon": "Video próximamente",
+        "loading": "Cargando…",
+        "listError": "No pudimos cargar los videos ahora.",
+        "retry": "Intentar de nuevo",
+        "videoCountOne": "1 video",
+        "videoCountMany": "{{count}} videos",
+        "itemPageTitle": "Recursos Gratuitos | Rise Up Kids",
+        "notFound": "Esta actividad ya no está disponible.",
+        "itemError": "No pudimos cargar la actividad ahora.",
+        "print": "Imprimir"
     }
 }

@@ -2,3 +2,5 @@
 /privacy           /privacy/index.html   200
 /terms             /terms/index.html     200
 /privacy-policy    /privacy/index.html   301
+# Every free experience is served by one built page
+/recursos/:id      /recursos/atividade/index.html   200
