@@ -58,11 +58,72 @@
   box-shadow: 0 12px 26px #6e989415;
 }
 
-.rec-featured img {
+.rec-cover {
+  width: 100%;
+  aspect-ratio: 764 / 444;
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--rec-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rec-cover img {
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: 13px;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The free activities share one grid cell, so only the visible one is seen and the tallest sets the height. */
+.rec-carousel {
+  position: relative;
+}
+
+.rec-slides {
+  display: grid;
+}
+
+.rec-slides > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.rec-page .rec-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--rec-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--rec-coral);
+  box-shadow: 0 6px 16px rgba(95, 139, 135, 0.22);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.rec-page .rec-arrow:hover {
+  background: var(--rec-coral);
+  border-color: var(--rec-coral);
+  color: #fff;
+}
+
+.rec-page .rec-arrow-prev {
+  left: -23px;
+}
+
+.rec-page .rec-arrow-next {
+  right: -23px;
+}
+
+.rec-more-error {
+  margin-top: 16px;
 }
 
 .rec-featured h3 {
@@ -73,6 +134,14 @@
 
 .rec-featured p {
   margin: 0 0 22px;
+  overflow-wrap: anywhere;
+}
+
+.rec-page .rec-featured .rec-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .rec-page .rec-btn {
@@ -111,35 +180,18 @@
   padding: 0;
 }
 
-.rec-page .rec-card {
-  display: block;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-  border-radius: 14px;
-}
-
-.rec-thumb {
-  width: 100%;
+.rec-frame {
   aspect-ratio: 16 / 9;
   border-radius: 14px;
   overflow: hidden;
   background: var(--rec-line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
 }
 
-.rec-thumb img {
+.rec-frame iframe {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.2s;
-}
-
-.rec-card:hover .rec-thumb img {
-  transform: scale(1.04);
+  border: 0;
 }
 
 .rec-play {
@@ -156,21 +208,6 @@
   margin: 10px 0 0;
   line-height: 1.35;
   overflow-wrap: anywhere;
-}
-
-.rec-text {
-  margin: 4px 0 0;
-  font-size: 14px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.rec-count {
-  margin: 4px 0 0;
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .rec-note {
@@ -210,6 +247,8 @@
 
   .rec-featured {
     grid-template-columns: 1fr;
+    /* A card with less text is as tall as the others: keep its picture at the top. */
+    align-content: start;
     gap: 20px;
     padding: 14px;
   }
@@ -221,6 +260,21 @@
   .rec-page .rec-featured .rec-btn {
     display: block;
     text-align: center;
+  }
+
+  /* One column: keep the arrows beside the picture, not beside the text under it. */
+  .rec-page .rec-arrow {
+    top: calc(16px + (100vw - 64px) * 0.29);
+    width: 40px;
+    height: 40px;
+  }
+
+  .rec-page .rec-arrow-prev {
+    left: -12px;
+  }
+
+  .rec-page .rec-arrow-next {
+    right: -12px;
   }
 
   .rec-grid {

@@ -112,7 +112,7 @@ describe('/experiencia is routed but not linked anywhere', () => {
       .filter((file) => /FEATURED_PATH/.test(readFileSync(file, 'utf8')))
       .map((file) => relative(webRoot, file).replace(/\\/g, '/'))
 
-    expect(users).toEqual(['src/components/resources/FeaturedActivity.jsx'])
+    expect(users).toEqual(['src/components/resources/FreebieCarousel.jsx'])
   })
 
   it('the floating "go home" button is switched off on this page, so it is a standalone page', () => {

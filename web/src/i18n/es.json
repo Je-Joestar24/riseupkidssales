@@ -332,6 +332,11 @@
                 "title": "Para Escuelas",
                 "description": "Soluciones educativas completas para instituciones educativas",
                 "cta": "Explorar para Escuelas"
+            },
+            "videos": {
+                "title": "Recursos Gratuitos",
+                "description": "Actividades y videos gratuitos en inglés para hacer en casa",
+                "cta": "Ver Recursos"
             }
         }
     },
@@ -599,6 +604,7 @@
             "button": "Entrar",
             "checking": "Verificando...",
             "hint": "Usa el mismo correo en el que recibiste la experiencia.",
+            "or": "o",
             "invalidEmail": "Escribe un correo válido.",
             "verificationFailed": "No pudimos verificar. Inténtalo de nuevo.",
             "unavailable": "No pudimos verificar ahora. Inténtalo de nuevo en unos instantes."
@@ -1017,12 +1023,10 @@
             "hint": "Accede a la actividad con el correo del responsable.",
             "imageAlt": "Portada de la actividad Strawberry Banana Smoothie"
         },
-        "soon": "Video próximamente",
-        "loading": "Cargando…",
-        "listError": "No pudimos cargar los videos ahora.",
+        "listError": "No pudimos cargar las otras actividades ahora.",
+        "previous": "Actividad anterior",
+        "next": "Siguiente actividad",
         "retry": "Intentar de nuevo",
-        "videoCountOne": "1 video",
-        "videoCountMany": "{{count}} videos",
         "itemPageTitle": "Recursos Gratuitos | Rise Up Kids",
         "notFound": "Esta actividad ya no está disponible.",
         "itemError": "No pudimos cargar la actividad ahora.",

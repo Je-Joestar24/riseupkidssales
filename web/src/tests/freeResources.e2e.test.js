@@ -20,6 +20,7 @@ import { resolveLanguageFromSearch } from '../utils/salesLanguage.js'
 vi.mock('../services/recaptchaService.js', () => ({ executeRecaptcha: vi.fn(async () => 'captcha-token') }))
 
 const BUNNY = 'https://player.mediadelivery.net/embed/660084'
+const YOUTUBE = 'https://www.youtube.com/embed/'
 const COLOURS = '11111111-1111-4111-8111-111111111111'
 const ANIMALS = '22222222-2222-4222-8222-222222222222'
 const SUBSCRIBER = 'mae@exemplo.com'
@@ -121,7 +122,12 @@ function visit(address) {
   )
 }
 
-const frames = () => [...document.querySelectorAll('iframe')].map((frame) => frame.getAttribute('src').split('?')[0])
+const sources = () => [...document.querySelectorAll('iframe')].map((frame) => frame.getAttribute('src').split('?')[0])
+/** The activity videos (Bunny), which must never show before the email check. */
+const frames = () => sources().filter((src) => !src.startsWith(YOUTUBE))
+/** The public videos in the library. */
+const library = () => sources().filter((src) => src.startsWith(YOUTUBE))
+const next = () => fireEvent.click(screen.getByRole('button', { name: 'Próxima atividade' }))
 const link = (name) => screen.getByRole('link', { name })
 const main = () => screen.getByRole('main')
 const called = (url) => calls.filter((call) => call.url === url)
@@ -152,62 +158,97 @@ afterEach(() => {
 })
 
 describe('the Free Resources page', () => {
-  it('shows the Smoothie first, then the free experiences, with no video before the email check', async () => {
+  it('shows the Smoothie first, with no activity video before the email check', async () => {
     visit('/recursos')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Recursos Gratuitos' })).toBeTruthy()
     expect(link(/Quero a atividade grátis/).getAttribute('href')).toBe('/experiencia?lang=pt')
-
-    const colours = await screen.findByRole('link', { name: /Cores em casa/ })
-    expect(colours.getAttribute('href')).toBe(`/recursos/${COLOURS}?lang=pt`)
-    expect(within(colours).getByText('2 vídeos')).toBeTruthy()
-    expect(within(link(/Animais/)).getByText('1 vídeo')).toBeTruthy()
+    await screen.findByRole('button', { name: 'Próxima atividade' })
+    expect(screen.getByRole('heading', { level: 3, name: 'Strawberry Banana Smoothie' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Cores em casa' })).toBeNull()
     expect(frames()).toEqual([])
     expect(window.localStorage.length).toBe(0)
   })
 
+  it('has the six library videos under the activities, playable without an email', () => {
+    visit('/recursos')
+
+    expect(library()).toEqual(
+      ['tK7UK3E30Xo', 'm5adg0ctq2A', 'vQW7p_ykaqM', 'kUmY-yEmaEM', 'H1K3ITIx8y0', 'bK0GxRMhndE'].map(
+        (id) => `${YOUTUBE}${id}`
+      )
+    )
+    const section = screen.getByRole('region', { name: 'Biblioteca de Vídeos' })
+    const titles = within(section).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)
+    expect(titles).toHaveLength(6)
+    expect(titles[0]).toBe('Counting Popcorns')
+    expect([...section.querySelectorAll('iframe')].map((frame) => frame.getAttribute('title'))).toEqual(titles)
+    expect(called('/experience/verify')).toHaveLength(0)
+  })
+
+  it('moves between the free activities with the side arrows, going round at both ends', async () => {
+    visit('/recursos')
+    await screen.findByRole('button', { name: 'Próxima atividade' })
+
+    next()
+    expect(screen.getByRole('heading', { level: 3, name: 'Cores em casa' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Strawberry Banana Smoothie' })).toBeNull()
+    expect(link(/Quero a atividade grátis/).getAttribute('href')).toBe(`/recursos/${COLOURS}?lang=pt`)
+
+    next()
+    expect(link(/Quero a atividade grátis/).getAttribute('href')).toBe(`/recursos/${ANIMALS}?lang=pt`)
+    next()
+    expect(link(/Quero a atividade grátis/).getAttribute('href')).toBe('/experiencia?lang=pt')
+    fireEvent.click(screen.getByRole('button', { name: 'Atividade anterior' }))
+    expect(screen.getByRole('heading', { level: 3, name: 'Animais' })).toBeTruthy()
+  })
+
   it.each([
-    ['es', 'Quiero la actividad gratis', 'Actividades para hacer en casa'],
-    ['en', 'I want the free activity', 'Activities to do at home'],
-  ])('is in %s when the address says so, and asks the server for that language', async (lang, button, heading) => {
+    ['es', 'Quiero la actividad gratis', 'Actividades para hacer en casa', 'Siguiente actividad'],
+    ['en', 'I want the free activity', 'Activities to do at home', 'Next activity'],
+  ])('is in %s when the address says so, and asks the server for that language', async (lang, button, heading, arrow) => {
     visit(`/recursos?lang=${lang}`)
 
     expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
     expect(link(new RegExp(button)).getAttribute('href')).toBe(`/experiencia?lang=${lang}`)
-    const card = await screen.findByRole('link', { name: /Cores em casa/ })
-    expect(card.getAttribute('href')).toBe(`/recursos/${COLOURS}?lang=${lang}`)
+    fireEvent.click(await screen.findByRole('button', { name: arrow }))
+    expect(link(new RegExp(button)).getAttribute('href')).toBe(`/recursos/${COLOURS}?lang=${lang}`)
     expect(called('/free-resources').at(-1).params).toEqual({ lang })
   })
 
-  it('switching language reloads the cards in that language and stays on the page', async () => {
+  it('switching language reloads the activities in that language and stays on the page', async () => {
     visit('/recursos')
-    await screen.findByRole('link', { name: /Cores em casa/ })
+    await screen.findByRole('button', { name: 'Próxima atividade' })
 
     fireEvent.click(screen.getByRole('button', { name: 'Switch language to ES' }))
 
     await waitFor(() => expect(called('/free-resources').at(-1).params).toEqual({ lang: 'es' }))
     expect(where.pathname).toBe('/recursos')
-    expect(await screen.findByRole('link', { name: /Cores em casa/ })).toBeTruthy()
+    expect(await screen.findByRole('button', { name: 'Siguiente actividad' })).toBeTruthy()
   })
 
-  it('with nothing added yet, still offers the Smoothie and says videos are coming', async () => {
+  it('with only the Smoothie, there are no arrows', async () => {
     server.items = []
     visit('/recursos')
 
-    expect(await screen.findAllByText('Vídeo em breve')).toHaveLength(3)
+    await waitFor(() => expect(called('/free-resources')).toHaveLength(1))
+    await act(async () => {})
+    expect(screen.queryByRole('button', { name: 'Próxima atividade' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Atividade anterior' })).toBeNull()
     expect(link(/Quero a atividade grátis/)).toBeTruthy()
   })
 
-  it('if the list cannot be loaded, the Smoothie stays and trying again works', async () => {
+  it('if the other activities cannot be loaded, the Smoothie and videos stay and trying again works', async () => {
     server.down.add('/free-resources')
     visit('/recursos')
 
-    expect(await screen.findByText('Não foi possível carregar os vídeos agora.')).toBeTruthy()
+    expect(await screen.findByText('Não foi possível carregar as outras atividades agora.')).toBeTruthy()
     expect(link(/Quero a atividade grátis/)).toBeTruthy()
+    expect(library()).toHaveLength(6)
 
     server.down.clear()
     fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
-    expect(await screen.findByRole('link', { name: /Cores em casa/ })).toBeTruthy()
+    expect(await screen.findByRole('button', { name: 'Próxima atividade' })).toBeTruthy()
   })
 
   it('old /videos links land here, in the same language', async () => {
@@ -218,11 +259,21 @@ describe('the Free Resources page', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Recursos Gratuitos' })).toBeTruthy()
   })
 
-  it.each(['/', '/parents', '/schools'])('is only reached by its link: nothing on %s points to it', async (path) => {
-    visit(path)
+  it.each(['/', '/parents', '/schools'])('is not in the header menu on %s', (path) => {
+    visit(`${path}?lang=en`)
 
-    const hrefs = screen.getAllByRole('link').map((entry) => entry.getAttribute('href') || '')
-    expect(hrefs.filter((href) => href.startsWith('/recursos'))).toEqual([])
+    expect(within(screen.getByRole('banner')).queryByRole('link', { name: /Free Resources/ })).toBeNull()
+  })
+
+  it('is the third main choice on the home page, keeping the language', async () => {
+    visit('/?lang=en')
+
+    const card = within(screen.getByRole('main')).getByRole('link', { name: /Free Resources/ })
+    expect(card.getAttribute('href')).toBe('/recursos?lang=en')
+
+    fireEvent.click(card)
+    await waitFor(() => expect(where.pathname).toBe('/recursos'))
+    expect(screen.getByRole('heading', { level: 1, name: 'Free Resources' })).toBeTruthy()
   })
 })
 
@@ -237,7 +288,20 @@ describe('someone who came by the link stays on the free pages', () => {
       expect(within(header).getByRole('button', { name: `Switch language to ${code}` })).toBeTruthy()
     }
     expect(within(header).getByRole('img', { name: /Rise Up Kids/ })).toBeTruthy()
-    expect(within(header).queryByRole('link')).toBeNull()
+    // Log in (the learning platform, in a new tab) is the only link the header may have.
+    const links = within(header).queryAllByRole('link')
+    expect(links.filter((entry) => entry.getAttribute('target') !== '_blank')).toEqual([])
+  })
+
+  it('the list has the floating home button', () => {
+    visit('/recursos')
+
+    expect(link('Go to homepage').getAttribute('href')).toBe('/')
+  })
+
+  it.each(addresses.slice(1))('%s has no floating home button', (address) => {
+    visit(address)
+
     expect(screen.queryByRole('link', { name: 'Go to homepage' })).toBeNull()
   })
 
@@ -285,16 +349,24 @@ describe('someone who came by the link stays on the free pages', () => {
 describe('opening an experience', () => {
   it('asks a new visitor for the email, offers sign-up if unknown, then shows what they clicked', async () => {
     visit('/recursos')
-    fireEvent.click(await screen.findByRole('link', { name: /Cores em casa/ }))
+    await screen.findByRole('button', { name: 'Próxima atividade' })
+    next()
+    fireEvent.click(link(/Quero a atividade grátis/))
 
     // Nothing of the experience yet, and nothing was requested without a pass
     await screen.findByRole('textbox')
     expect(frames()).toEqual([])
     expect(called(`/free-resources/${COLOURS}`)).toHaveLength(0)
 
+    // A parent with no email on file yet sees the way in straight away, before typing anything
+    expect(screen.getByRole('separator', { name: 'ou' })).toBeTruthy()
+    expect(link('Quero a experiência').getAttribute('href')).toBe('/free')
+    expect(screen.queryByText('Ainda não se cadastrou?')).toBeNull()
+
     await enterEmail('someone@else.com')
     expect(await screen.findByText('Ainda não se cadastrou?')).toBeTruthy()
     expect(link('Quero a experiência').getAttribute('href')).toBe('/free')
+    expect(screen.getAllByRole('link', { name: 'Quero a experiência' })).toHaveLength(1)
     expect(frames()).toEqual([])
 
     await enterEmail(SUBSCRIBER)
@@ -326,7 +398,10 @@ describe('opening an experience', () => {
     await screen.findByRole('heading', { level: 1, name: 'Cores em casa' })
 
     fireEvent.click(within(main()).getByRole('link', { name: /Recursos Gratuitos/ }))
-    fireEvent.click(await screen.findByRole('link', { name: /Animais/ }))
+    await screen.findByRole('button', { name: 'Próxima atividade' })
+    next()
+    next()
+    fireEvent.click(link(/Quero a atividade grátis/))
     expect(await screen.findByRole('heading', { level: 1, name: 'Animais' })).toBeTruthy()
 
     fireEvent.click(within(main()).getByRole('link', { name: /Recursos Gratuitos/ }))

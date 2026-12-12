@@ -332,6 +332,11 @@
                 "title": "For Schools",
                 "description": "Complete educational solutions for educational institutions",
                 "cta": "Explore for Schools"
+            },
+            "videos": {
+                "title": "Free Resources",
+                "description": "Free English activities and videos to do at home",
+                "cta": "See Resources"
             }
         }
     },
@@ -599,6 +604,7 @@
             "button": "Enter",
             "checking": "Checking...",
             "hint": "Use the same email where you received the experience.",
+            "or": "or",
             "invalidEmail": "Enter a valid email.",
             "verificationFailed": "We could not verify that. Please try again.",
             "unavailable": "We could not check right now. Please try again in a moment."
@@ -1017,12 +1023,10 @@
             "hint": "Open the activity with the parent's email.",
             "imageAlt": "Strawberry Banana Smoothie activity cover"
         },
-        "soon": "Video coming soon",
-        "loading": "Loading…",
-        "listError": "We could not load the videos right now.",
+        "listError": "We could not load the other activities right now.",
+        "previous": "Previous activity",
+        "next": "Next activity",
         "retry": "Try again",
-        "videoCountOne": "1 video",
-        "videoCountMany": "{{count}} videos",
         "itemPageTitle": "Free Resources | Rise Up Kids",
         "notFound": "This activity is no longer available.",
         "itemError": "We could not load the activity right now.",

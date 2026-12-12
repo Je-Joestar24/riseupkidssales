@@ -55,15 +55,23 @@ export default function ExperienceGate({ error, submitting, onSubmit, signupUrl 
         {error === 'notRegistered' && (
           <div className="exp-err" role="status">
             <p>{t('experiencia.notRegistered.title')}</p>
-            {signupUrl && (
-              <a className="exp-btn exp-gold" href={signupUrl}>
-                {t('experiencia.notRegistered.button')}
-              </a>
-            )}
           </div>
         )}
 
         <p className="exp-hint">{t('experiencia.gate.hint')}</p>
+
+        {/* Always visible, so a parent who has no email on file yet is never stuck on a form that
+            can't help them. */}
+        {signupUrl && (
+          <>
+            <div className="exp-or" role="separator" aria-label={t('experiencia.gate.or')}>
+              <span>{t('experiencia.gate.or')}</span>
+            </div>
+            <a className="exp-btn exp-gold" href={signupUrl}>
+              {t('experiencia.notRegistered.button')}
+            </a>
+          </>
+        )}
       </div>
     </section>
   )

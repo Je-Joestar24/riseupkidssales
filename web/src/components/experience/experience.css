@@ -358,9 +358,25 @@
   color: var(--ink);
 }
 
-.exp-card .exp-err .exp-btn {
-  padding: 12px 22px;
-  font-size: 0.9rem;
+.exp-card .exp-or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+.exp-card .exp-or::before,
+.exp-card .exp-or::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.35;
 }
 
 .exp-card .exp-hint {
